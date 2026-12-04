@@ -1,6 +1,6 @@
 # R package rBiometeo 0.4.2 version <img src="man/figures/logo.png" align="right" height="139" alt="rBiometeo logo" />
 
-[![DOI](https://zenodo.org/badge/65311485.svg)](https://zenodo.org/badge/latestdoi/65311485)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.4670196.svg)](https://doi.org/10.5281/zenodo.4670196)
 
 R package for various biometeorological functions.
 

@@ -28,9 +28,12 @@
 #'
 
 wbgt_outdoor=function(t,rh,wind,solar,zenith=0,pair=1010,alb_sfc=0.4,fdir=0.8,maxair=10,minair=2,prec=0.01) {
-   if (length(solar) != length(t)) {solar=rep(solar,length(t));
-                                   zenith=rep(zenith,length(t));
-                                  }
+  # scalar inputs are recycled to the length of t
+  n=length(t)
+  rh=rep_len(rh,n)
+  wind=rep_len(wind,n)
+  solar=rep_len(solar,n)
+  zenith=rep_len(zenith,n)
   irad=1
   ct$assign("t", as.array(t))
   ct$assign("rh", as.array(rh))
@@ -46,5 +49,6 @@ wbgt_outdoor=function(t,rh,wind,solar,zenith=0,pair=1010,alb_sfc=0.4,fdir=0.8,ma
   ct$assign("prec", as.array(prec))
   ct$eval("var res=[]; for(var i=0, len=t.length; i < len; i++) { res[i]=wbgt_sun(t[i],rh[i],wind[i],solar[i],zenith[i],pair[0],alb_sfc[0],fdir[0],irad[0],0.05,maxair[0],minair[0],prec[0])};")
   res=ct$get("res")
-  return(ifelse(!is.numeric(res),NA,res))
+  if (!is.numeric(res)) {res=rep(NA_real_,n)}
+  return(res)
 }

@@ -5,6 +5,7 @@
   **WBGT in the sun is now higher** (e.g. 30.1 instead of 28.2 degC at 32 degC, 50%, 1 m/s, 850 W/m2).
 * `wbgt_outdoor()`: `solar` and `zenith` were never passed to JavaScript (error, or values left by a
   previous call).
+* `wbgt_outdoor()`: vector input returns all values (only the first before) and scalar inputs are recycled.
 * `tglob_sphere()`: no more NaN with strong wind and no sun.
 
 # rBiometeo 0.4.2 (2026-11-23)

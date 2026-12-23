@@ -96,7 +96,8 @@ function degToRad(angleDeg) {
 }
 
 function arrayMinIndex(array) {
-  return array.indexOf(Math.min.apply(null, array));
+  // NaN (no solution of the energy balance at that temperature) is ignored
+  return array.indexOf(Math.min.apply(null, array.filter(function (x) { return !isNaN(x); })));
 }
 
 function arrayMaxIndex(array) {
@@ -4365,8 +4366,8 @@ function wbgt_sun(t, rh, wind, solar, zenith, pair, alb_sfc, fdir, irad, diam, m
     prec = 0.01;
   }
 
-  var tg = tglob_sphere(t, rh, wind, solar, zenith, pair, maxair, minair, alb_sfc, fdir, diam, prec);
-  var tw = natural_wetbulb(t, rh, wind, solar, zenith, pair, alb_sfc, fdir, irad, prec);
+  var tg = tglob_sphere(t, rh, wind, solar, zenith, pair, alb_sfc, fdir, diam, maxair, minair, prec);
+  var tw = natural_wetbulb(t, rh, wind, solar, zenith, pair, alb_sfc, fdir, irad, maxair, minair, prec);
 
   wbgt = 0.7 * tw + 0.2 * tg + 0.1 * t;
 

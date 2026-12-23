@@ -1,3 +1,12 @@
+# rBiometeo (development version)
+
+* `wbgt_outdoor()` (`wbgt_sun` in `biometeo.js`): arguments were passed in the wrong order to
+  `tglob_sphere` and `natural_wetbulb`, so the globe temperature never exceeded air temperature + 0.8 degC.
+  **WBGT in the sun is now higher** (e.g. 30.1 instead of 28.2 degC at 32 degC, 50%, 1 m/s, 850 W/m2).
+* `wbgt_outdoor()`: `solar` and `zenith` were never passed to JavaScript (error, or values left by a
+  previous call).
+* `tglob_sphere()`: no more NaN with strong wind and no sun.
+
 # rBiometeo 0.4.2 (2026-11-23)
 
 * `C2F()`, `F2C()` and therefore `heat_index()`: no more rounding to integer degrees (Math.round with a

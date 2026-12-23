@@ -35,6 +35,8 @@ wbgt_outdoor=function(t,rh,wind,solar,zenith=0,pair=1010,alb_sfc=0.4,fdir=0.8,ma
   ct$assign("t", as.array(t))
   ct$assign("rh", as.array(rh))
   ct$assign("wind", as.array(wind))
+  ct$assign("solar", as.array(solar))
+  ct$assign("zenith", as.array(zenith))
   ct$assign("pair", as.array(pair))
   ct$assign("alb_sfc", as.array(alb_sfc))
   ct$assign("fdir", as.array(fdir))
@@ -42,7 +44,7 @@ wbgt_outdoor=function(t,rh,wind,solar,zenith=0,pair=1010,alb_sfc=0.4,fdir=0.8,ma
   ct$assign("maxair", as.array(maxair))
   ct$assign("minair", as.array(minair))
   ct$assign("prec", as.array(prec))
-  ct$eval("var res=[]; for(var i=0, len=t.length; i < len; i++) { res[i]=wbgt_sun(t[i],rh[i],wind[i],solar[i],zenith[i],pair[0],alb_sfc[0],fdir[0],irad[0],maxair[0],minair[0],prec[0])};")
+  ct$eval("var res=[]; for(var i=0, len=t.length; i < len; i++) { res[i]=wbgt_sun(t[i],rh[i],wind[i],solar[i],zenith[i],pair[0],alb_sfc[0],fdir[0],irad[0],0.05,maxair[0],minair[0],prec[0])};")
   res=ct$get("res")
   return(ifelse(!is.numeric(res),NA,res))
 }

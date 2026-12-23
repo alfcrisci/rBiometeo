@@ -28,7 +28,7 @@ tglob_sphere(
 
 \item{solar}{numeric   Global solar radiation in Watt on mq.}
 
-\item{zenith}{numeric   Zenith angle in decimal degrees.}
+\item{zenith}{numeric   Solar zenith angle in radians (degrees * pi / 180).}
 
 \item{pair}{numeric     Air pressure in millibar or hPa. Default 1010 hPa.}
 

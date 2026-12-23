@@ -7,7 +7,7 @@
 #' @param rh numeric       Relative humidity in percentage.
 #' @param wind numeric     Mean Wind speed in meter per second.
 #' @param solar  numeric   Global solar radiation in Watt on mq.
-#' @param zenith numeric   Zenith angle in decimal degrees.
+#' @param zenith numeric   Solar zenith angle in radians (degrees * pi / 180).
 #' @param pair numeric     Air pressure in millibar or hPa. Default 1010 hPa.
 #' @param alb_sfc numeric  Mean albedo of surroundings. Default is 0.4.
 #' @param fdir numeric     Ratio of directed solar respect to the diffuse.Default is 0.8.

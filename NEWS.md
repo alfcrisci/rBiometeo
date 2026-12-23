@@ -6,6 +6,8 @@
 * `wbgt_outdoor()`: `solar` and `zenith` were never passed to JavaScript (error, or values left by a
   previous call).
 * `wbgt_outdoor()`: vector input returns all values (only the first before) and scalar inputs are recycled.
+* Documentation of `wbgt_outdoor()`, `tglob_sphere()` and `wetbulb()`: `zenith` is in radians, not degrees
+  (the calculation has always used radians).
 * `tglob_sphere()`: no more NaN with strong wind and no sun.
 
 # rBiometeo 0.4.2 (2026-11-23)
